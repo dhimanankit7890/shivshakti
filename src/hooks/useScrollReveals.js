@@ -30,7 +30,7 @@ export function useScrollReveals(ready = true) {
       })
 
       gsap.utils.toArray('main [data-icon-shrink], footer [data-icon-shrink]').forEach((icon) => {
-        if (icon.closest('.hero') || icon.closest('.marquee-window')) return
+        if (icon.closest('.hero') || icon.closest('[data-marquee]')) return
         gsap.fromTo(icon,
           { scale: 1.32, autoAlpha: 0 },
           {

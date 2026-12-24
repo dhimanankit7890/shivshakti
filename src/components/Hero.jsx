@@ -98,33 +98,63 @@ export function Hero({ ready = true }) {
         className="hero-megaphone pointer-events-none absolute top-[25%] left-[max(2.1vw,calc((100vw-1330px)/2))] z-[1] w-[clamp(104px,14vw,190px)] select-none [transform:translate(var(--parallax-x,0px),var(--parallax-y,0px))] transition-transform duration-[450ms] ease-[cubic-bezier(.22,1,.36,1)] max-[1050px]:left-[2.5%] max-[800px]:top-[7%] max-[800px]:left-[4%] max-[800px]:w-[clamp(76px,13vw,110px)] max-[800px]:opacity-[0.82] max-[560px]:top-[3%] max-[560px]:left-[2%] max-[560px]:w-[72px]"
         aria-hidden="true"
       >
-        <motion.img
-          className="block h-auto w-full animate-float-left drop-shadow-[0_18px_20px_rgb(17_17_17/11%)]"
-          src="/images/hero/megaphone.png"
-          alt=""
-          decoding="async"
-          fetchPriority="high"
-          initial={reduceMotion ? false : { opacity: 0, x: -22, rotate: -7 }}
-          animate={ready || reduceMotion ? { opacity: 1, x: 0, rotate: -2 } : { opacity: 0, x: -22, rotate: -7 }}
-          transition={{ duration: 0.85, delay: 0.32, ease: 'easeOut' }}
-          draggable="false"
-        />
+        <motion.div
+          className="origin-center will-change-transform"
+          animate={{
+            y: [0, -18, 0],
+            rotate: [-2, 2, -2],
+            scale: [1, 0.85, 1],
+          }}
+          transition={{
+            duration: 4.5,
+            repeat: Infinity,
+            ease: 'easeInOut',
+            times: [0, 0.5, 1],
+          }}
+        >
+          <motion.img
+            className="block h-auto w-full drop-shadow-[0_18px_20px_rgb(17_17_17/11%)]"
+            src="/images/hero/megaphone.png"
+            alt=""
+            decoding="async"
+            fetchPriority="high"
+            initial={{ opacity: 0, x: -22 }}
+            animate={ready ? { opacity: 1, x: 0 } : { opacity: 0, x: -22 }}
+            transition={{ duration: 0.85, delay: 0.32, ease: 'easeOut' }}
+            draggable="false"
+          />
+        </motion.div>
       </div>
       <div
         className="hero-asterisk pointer-events-none absolute top-[33%] right-[max(2.5vw,calc((100vw-1320px)/2))] z-[1] w-[clamp(90px,11.5vw,160px)] select-none [transform:translate(var(--parallax-x,0px),var(--parallax-y,0px))] transition-transform duration-[450ms] ease-[cubic-bezier(.22,1,.36,1)] max-[1050px]:right-[3%] max-[800px]:top-auto max-[800px]:right-[5%] max-[800px]:bottom-[8%] max-[800px]:w-[clamp(70px,11.5vw,100px)] max-[800px]:opacity-90 max-[560px]:right-[2%] max-[560px]:bottom-[4%] max-[560px]:w-[66px]"
         aria-hidden="true"
       >
-        <motion.img
-          className="block h-auto w-full animate-float-right drop-shadow-[0_18px_20px_rgb(17_17_17/11%)]"
-          src="/images/hero/asterisk.png"
-          alt=""
-          decoding="async"
-          fetchPriority="high"
-          initial={reduceMotion ? false : { opacity: 0, x: 22, rotate: 10 }}
-          animate={ready || reduceMotion ? { opacity: 1, x: 0, rotate: 0 } : { opacity: 0, x: 22, rotate: 10 }}
-          transition={{ duration: 0.85, delay: 0.44, ease: 'easeOut' }}
-          draggable="false"
-        />
+        <motion.div
+          className="origin-center will-change-transform"
+          animate={{
+            y: [0, 18, 0],
+            rotate: [0, 6, 0],
+            scale: [1, 0.8, 1],
+          }}
+          transition={{
+            duration: 5.2,
+            repeat: Infinity,
+            ease: 'easeInOut',
+            times: [0, 0.5, 1],
+          }}
+        >
+          <motion.img
+            className="block h-auto w-full drop-shadow-[0_18px_20px_rgb(17_17_17/11%)]"
+            src="/images/hero/asterisk.png"
+            alt=""
+            decoding="async"
+            fetchPriority="high"
+            initial={{ opacity: 0, x: 22 }}
+            animate={ready ? { opacity: 1, x: 0 } : { opacity: 0, x: 22 }}
+            transition={{ duration: 0.85, delay: 0.44, ease: 'easeOut' }}
+            draggable="false"
+          />
+        </motion.div>
       </div>
       <div
         className="pointer-events-none absolute right-0 bottom-0 left-0 -z-[1] h-[115px] bg-[radial-gradient(rgb(17_17_17/17%)_0.7px,transparent_0.7px)] bg-[length:17px_17px] opacity-[0.38] [mask-image:linear-gradient(to_bottom,transparent_0%,black_100%)]"

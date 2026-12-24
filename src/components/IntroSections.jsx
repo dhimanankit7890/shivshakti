@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { ArrowRight, Asterisk, Code2, Megaphone, MousePointer2, Search, Smartphone } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { company } from '../data/company'
@@ -12,34 +13,121 @@ const specialties = [
 ]
 
 export function ServicesMarquee() {
+  const trackRef = useRef(null)
+  const firstHalfRef = useRef(null)
+  const isPausedRef = useRef(false)
+  const offsetRef = useRef(0)
+
+  const pause = () => {
+    isPausedRef.current = true
+  }
+
+  const play = () => {
+    isPausedRef.current = false
+  }
+
+  useEffect(() => {
+    const track = trackRef.current
+    const firstHalf = firstHalfRef.current
+    if (!track || !firstHalf) return undefined
+
+    let frameId = 0
+    let lastTime = performance.now()
+    let halfWidth = firstHalf.getBoundingClientRect().width
+    const speedPxPerSec = 55
+
+    const measure = () => {
+      halfWidth = firstHalf.getBoundingClientRect().width
+    }
+
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null
+    observer?.observe(firstHalf)
+    window.addEventListener('resize', measure, { passive: true })
+    window.addEventListener('pointerup', play, { passive: true })
+    window.addEventListener('pointercancel', play, { passive: true })
+    window.addEventListener('touchend', play, { passive: true })
+    window.addEventListener('touchcancel', play, { passive: true })
+
+    const tick = (now) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.05)
+      lastTime = now
+
+      if (!isPausedRef.current && halfWidth > 0) {
+        offsetRef.current += speedPxPerSec * dt
+        if (offsetRef.current >= halfWidth) {
+          offsetRef.current -= halfWidth
+        }
+        track.style.transform = `translate3d(-${offsetRef.current}px, 0, 0)`
+      }
+
+      frameId = window.requestAnimationFrame(tick)
+    }
+
+    frameId = window.requestAnimationFrame(tick)
+
+    return () => {
+      window.cancelAnimationFrame(frameId)
+      observer?.disconnect()
+      window.removeEventListener('resize', measure)
+      window.removeEventListener('pointerup', play)
+      window.removeEventListener('pointercancel', play)
+      window.removeEventListener('touchend', play)
+      window.removeEventListener('touchcancel', play)
+    }
+  }, [])
+
   return (
     <section
       className="overflow-hidden border-y border-border bg-surface pt-[17px] pb-[21px] max-[560px]:pt-[15px] max-[560px]:pb-[18px]"
       aria-label="Complete IT and digital solutions"
     >
-      <p className="mb-[14px] text-center text-[10px] font-bold uppercase tracking-[0.1em] text-muted">
+      <p className="mb-[14px] text-center font-sans font-semibold text-[10px] uppercase tracking-[0.12em] text-muted">
         Complete IT &amp; Digital Solutions
       </p>
-      <div className="marquee-window group/marquee overflow-hidden">
-        <div className="flex w-max animate-marquee group-hover/marquee:[animation-play-state:paused]">
-          {[0, 1].map((copy) => (
-            <div className="flex flex-none items-center" key={copy} aria-hidden={copy === 1}>
-              {specialties.map(({ label, icon: Icon }, index) => (
-                <span
-                  className="group inline-flex items-center gap-3 whitespace-nowrap px-[31px] text-[12px] font-semibold text-[#474747] max-[560px]:gap-[9px] max-[560px]:px-5 max-[560px]:text-[10px]"
-                  key={label}
-                >
-                  <Icon
-                    size={18}
-                    strokeWidth={1.5}
-                    data-icon-shrink
-                    style={{ animationDelay: `${(index % 3) * 0.45}s` }}
-                    className="origin-center animate-icon-breathe-shrink text-accent transition-[scale,color] duration-[240ms] group-hover:animate-icon-shrink"
-                    aria-hidden="true"
-                  />
-                  {label}
-                </span>
-              ))}
+      <div
+        data-marquee
+        className="w-full overflow-hidden select-none touch-pan-y cursor-pointer [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"
+        onPointerEnter={(event) => {
+          if (event.pointerType === 'mouse') pause()
+        }}
+        onPointerLeave={(event) => {
+          if (event.pointerType === 'mouse') play()
+        }}
+        onPointerDown={pause}
+        onPointerUp={play}
+        onPointerCancel={play}
+        onTouchStart={pause}
+        onTouchEnd={play}
+        onTouchCancel={play}
+      >
+        <div
+          ref={trackRef}
+          className="flex w-max flex-nowrap items-center will-change-transform"
+        >
+          {[0, 1].map((half) => (
+            <div
+              ref={half === 0 ? firstHalfRef : undefined}
+              className="flex flex-none flex-nowrap items-center"
+              key={half}
+              aria-hidden={half === 1}
+            >
+              {[0, 1].map((repeat) =>
+                specialties.map(({ label, icon: Icon }) => (
+                  <span
+                    className="group inline-flex flex-none items-center gap-3 whitespace-nowrap px-[31px] text-[12px] font-semibold tracking-[0.04em] text-[#474747] max-[560px]:gap-[9px] max-[560px]:px-5 max-[560px]:text-[10px]"
+                    key={`${half}-${repeat}-${label}`}
+                  >
+                    <Icon
+                      size={18}
+                      strokeWidth={1.5}
+                      data-icon-shrink
+                      className="shrink-0 origin-center text-accent transition-transform duration-200 group-hover:scale-75"
+                      aria-hidden="true"
+                    />
+                    {label}
+                  </span>
+                )),
+              )}
             </div>
           ))}
         </div>

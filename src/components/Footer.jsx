@@ -11,13 +11,23 @@ export function Footer() {
       <div className="grid grid-cols-[1.5fr_0.75fr_0.85fr_1fr] gap-[clamp(1.5rem,4vw,4rem)] pb-11 max-[1050px]:grid-cols-[1.25fr_0.75fr_0.9fr_1fr] max-[1050px]:gap-[1.7rem] max-[800px]:grid-cols-[1.15fr_1fr] max-[800px]:gap-y-9 max-[560px]:grid-cols-2 max-[560px]:gap-x-[17px] max-[560px]:gap-y-[29px] max-[560px]:pb-8">
         <div className="max-[560px]:col-span-full">
           <Link
-            className="flex min-w-[174px] flex-col items-start justify-center gap-0 leading-[1.1] max-[1050px]:min-w-[150px] max-[800px]:min-w-0"
+            className="group flex min-w-[174px] items-center gap-3 max-[1050px]:min-w-[150px] max-[800px]:min-w-0"
             to="/"
             aria-label={`${company.name} home`}
           >
-            <span className="text-[17px] font-extrabold tracking-[-0.075em] max-[560px]:text-[16px]">Shiv Shakti</span>
-            <span className="mt-[3px] text-[9px] font-bold uppercase tracking-[0.16em] text-muted max-[560px]:text-[8px]">
-              IT Solutions LLP
+            <img
+              src="/images/logo-mark.png"
+              alt="Shiv Shakti logo"
+              className="h-[46px] w-[46px] shrink-0 rounded-full object-cover shadow-[0_4px_14px_rgb(1_24_62/18%)] transition-transform duration-200 group-hover:scale-95"
+              decoding="async"
+            />
+            <span className="flex flex-col items-start justify-center gap-0 leading-[1.08]">
+              <span className="font-serif italic text-[24px] font-bold tracking-[-0.01em] text-foreground max-[560px]:text-[22px]">
+                Shiv Shakti
+              </span>
+              <span className="mt-[2px] font-sans text-[8.5px] font-bold uppercase tracking-[0.18em] text-muted max-[560px]:text-[8px]">
+                IT Solutions LLP
+              </span>
             </span>
           </Link>
           <p className="mt-[15px] mb-0 max-w-[260px] text-[11px] leading-[1.75] text-muted max-[560px]:max-w-[340px]">

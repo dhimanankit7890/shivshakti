@@ -8,13 +8,23 @@ import { services } from '../data/services'
 function BrandLink() {
   return (
     <Link
-      className="flex min-w-[174px] flex-col items-start justify-center gap-0 leading-[1.1] max-[1050px]:min-w-[150px] max-[800px]:min-w-0"
+      className="group flex min-w-[174px] items-center gap-[11px] max-[1050px]:min-w-[150px] max-[800px]:min-w-0"
       to="/"
       aria-label={`${company.name} home`}
     >
-      <span className="text-[17px] font-extrabold tracking-[-0.075em] max-[560px]:text-[16px]">Shiv Shakti</span>
-      <span className="mt-[3px] text-[9px] font-bold uppercase tracking-[0.16em] text-muted max-[560px]:text-[8px]">
-        IT Solutions LLP
+      <img
+        src="/images/logo-mark.png"
+        alt="Shiv Shakti logo"
+        className="h-[42px] w-[42px] shrink-0 rounded-full object-cover shadow-[0_4px_14px_rgb(1_24_62/18%)] transition-transform duration-200 group-hover:scale-95 max-[560px]:h-[38px] max-[560px]:w-[38px]"
+        decoding="async"
+      />
+      <span className="flex flex-col items-start justify-center gap-0 leading-[1.08]">
+        <span className="font-serif italic text-[22px] font-bold tracking-[-0.01em] text-foreground max-[560px]:text-[20px]">
+          Shiv Shakti
+        </span>
+        <span className="mt-[2px] font-sans text-[8.5px] font-bold uppercase tracking-[0.18em] text-muted max-[560px]:text-[7.5px]">
+          IT Solutions LLP
+        </span>
       </span>
     </Link>
   )

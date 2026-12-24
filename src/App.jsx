@@ -247,9 +247,9 @@ export default function App() {
   const location = useLocation()
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setLoading(false), reduceMotion ? 350 : 5000)
+    const timer = window.setTimeout(() => setLoading(false), 8000)
     return () => window.clearTimeout(timer)
-  }, [reduceMotion])
+  }, [])
 
   useEffect(() => {
     const lockClasses = ['overflow-hidden', 'h-[100dvh]']
