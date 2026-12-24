@@ -7,43 +7,104 @@ import { socialLinks } from '../data/socialLinks'
 export function Footer() {
   const activeSocials = socialLinks.filter((social) => social.href)
   return (
-    <footer className="site-footer">
-      <div className="footer-main">
-        <div className="footer-brand-block">
-          <Link className="brand-lockup" to="/" aria-label={`${company.name} home`}>
-            <span className="brand-name">Shiv Shakti</span>
-            <span className="brand-subtitle">IT Solutions LLP</span>
+    <footer className="mx-auto w-[min(100%,var(--container))] px-[var(--page-gutter)] pt-[57px] pb-[18px] max-[560px]:pt-[42px]">
+      <div className="grid grid-cols-[1.5fr_0.75fr_0.85fr_1fr] gap-[clamp(1.5rem,4vw,4rem)] pb-11 max-[1050px]:grid-cols-[1.25fr_0.75fr_0.9fr_1fr] max-[1050px]:gap-[1.7rem] max-[800px]:grid-cols-[1.15fr_1fr] max-[800px]:gap-y-9 max-[560px]:grid-cols-2 max-[560px]:gap-x-[17px] max-[560px]:gap-y-[29px] max-[560px]:pb-8">
+        <div className="max-[560px]:col-span-full">
+          <Link
+            className="flex min-w-[174px] flex-col items-start justify-center gap-0 leading-[1.1] max-[1050px]:min-w-[150px] max-[800px]:min-w-0"
+            to="/"
+            aria-label={`${company.name} home`}
+          >
+            <span className="text-[17px] font-extrabold tracking-[-0.075em] max-[560px]:text-[16px]">Shiv Shakti</span>
+            <span className="mt-[3px] text-[9px] font-bold uppercase tracking-[0.16em] text-muted max-[560px]:text-[8px]">
+              IT Solutions LLP
+            </span>
           </Link>
-          <p>{company.description}</p>
+          <p className="mt-[15px] mb-0 max-w-[260px] text-[11px] leading-[1.75] text-muted max-[560px]:max-w-[340px]">
+            {company.description}
+          </p>
           {activeSocials.length > 0 && (
-            <div className="social-links" aria-label="Social media">
+            <div className="mt-5 flex flex-wrap gap-[15px]" aria-label="Social media">
               {activeSocials.map(({ label, href }) => (
-                <a href={href} key={label} target="_blank" rel="noreferrer" aria-label={`Visit us on ${label}`}>
-                  {label}<ArrowUpRight size={13} aria-hidden="true" />
+                <a
+                  className="group inline-flex items-center gap-1 text-[10px] font-bold text-[#565656] transition-colors duration-200 hover:text-accent"
+                  href={href}
+                  key={label}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Visit us on ${label}`}
+                >
+                  {label}
+                  <ArrowUpRight
+                    size={13}
+                    data-icon-shrink
+                    className="origin-center transition-[scale] duration-[240ms] group-hover:animate-icon-shrink"
+                    aria-hidden="true"
+                  />
                 </a>
               ))}
             </div>
           )}
         </div>
-        <div className="footer-column">
-          <h2>Explore</h2>
-          <Link to="/#about">About us</Link><Link to="/#services">Our services</Link><Link to="/#projects">Selected work</Link><Link to="/#contact">Get in touch</Link>
+        <div className="flex flex-col items-start gap-[11px] max-[560px]:gap-[9px]">
+          <h2 className="mt-[3px] mb-[5px] font-sans not-italic text-[10px] font-extrabold uppercase tracking-[0.12em]">Explore</h2>
+          <Link className="text-[10px] leading-[1.7] text-muted transition-colors hover:text-accent max-[560px]:text-[9px]" to="/#about">About us</Link>
+          <Link className="text-[10px] leading-[1.7] text-muted transition-colors hover:text-accent max-[560px]:text-[9px]" to="/#services">Our services</Link>
+          <Link className="text-[10px] leading-[1.7] text-muted transition-colors hover:text-accent max-[560px]:text-[9px]" to="/#projects">Selected work</Link>
+          <Link className="text-[10px] leading-[1.7] text-muted transition-colors hover:text-accent max-[560px]:text-[9px]" to="/#contact">Get in touch</Link>
         </div>
-        <div className="footer-column">
-          <h2>What we do</h2>
-          {services.map((service) => <Link to={`/services/${service.slug}`} key={service.slug}>{service.title}</Link>)}
+        <div className="flex flex-col items-start gap-[11px] max-[560px]:gap-[9px]">
+          <h2 className="mt-[3px] mb-[5px] font-sans not-italic text-[10px] font-extrabold uppercase tracking-[0.12em]">What we do</h2>
+          {services.map((service) => (
+            <Link
+              className="text-[10px] leading-[1.7] text-muted transition-colors hover:text-accent max-[560px]:text-[9px]"
+              to={`/services/${service.slug}`}
+              key={service.slug}
+            >
+              {service.title}
+            </Link>
+          ))}
         </div>
-        <div className="footer-column footer-contact">
-          <h2>Say hello</h2>
-          <a href={`mailto:${company.email}`}>{company.email}</a>
-          {company.phones.map((phone) => <a href={`tel:${phone.replaceAll(' ', '')}`} key={phone}>{phone}</a>)}
-          <p>{company.address}</p>
+        <div className="flex flex-col items-start gap-[11px] max-[560px]:gap-[9px]">
+          <h2 className="mt-[3px] mb-[5px] font-sans not-italic text-[10px] font-extrabold uppercase tracking-[0.12em]">Say hello</h2>
+          <a
+            className="text-[10px] leading-[1.7] text-muted transition-colors hover:text-accent max-[560px]:text-[9px]"
+            href={`mailto:${company.email}`}
+          >
+            {company.email}
+          </a>
+          {company.phones.map((phone) => (
+            <a
+              className="text-[10px] leading-[1.7] text-muted transition-colors hover:text-accent max-[560px]:text-[9px]"
+              href={`tel:${phone.replaceAll(' ', '')}`}
+              key={phone}
+            >
+              {phone}
+            </a>
+          ))}
+          <p className="m-0 max-w-[190px] text-[10px] leading-[1.7] text-muted max-[560px]:text-[9px]">
+            {company.address}
+          </p>
         </div>
       </div>
-      <div className="footer-bottom">
-        <p>© {new Date().getFullYear()} {company.name}. All rights reserved.</p>
-        <span className="footer-mantra">{company.tagline}</span>
-        <a className="back-to-top" href="#top" aria-label="Back to top"><ArrowUp size={16} /></a>
+      <div className="flex min-h-[52px] items-center justify-between gap-4 border-t border-border">
+        <p className="m-0 text-[9px] text-muted max-[560px]:max-w-[210px] max-[560px]:text-[8px] max-[560px]:leading-[1.5]">
+          © {new Date().getFullYear()} {company.name}. All rights reserved.
+        </p>
+        <span className="text-[9px] font-bold tracking-[0.04em] text-foreground max-[560px]:hidden">
+          {company.tagline}
+        </span>
+        <a
+          className="group inline-flex h-[33px] w-[33px] items-center justify-center rounded-full border border-border transition-[border-color,color,transform] duration-200 hover:-translate-y-[2px] hover:border-accent hover:text-accent"
+          href="#top"
+          aria-label="Back to top"
+        >
+          <ArrowUp
+            size={16}
+            data-icon-shrink
+            className="origin-center transition-[scale] duration-[240ms] group-hover:animate-icon-shrink group-active:animate-none group-active:scale-[0.74]"
+          />
+        </a>
       </div>
     </footer>
   )
